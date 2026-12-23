@@ -39,7 +39,7 @@ const blocks={
  visit:()=>'<h3>서상마을에 오시기 전에</h3>'+para('공동농장과 작업장은 주민들이 일하는 곳입니다. 농장 안으로 들어가거나 수확하는 모습은 사전에 허락을 받고 촬영해 주세요. 마을길을 지날 때는 농기계와 주민들의 통행을 위해 길을 비워 주세요.')+info('현재 홈페이지에서 접수 중인 체험 일정은 없습니다. 일정이 정해지면 공지사항에서 안내합니다.')+actions(jump('directions'),jump('notice')),
  family:()=>pic('family','밀짚모자를 쓴 꼬마와 농부, 앞치마를 두른 히카, 아기 히카마와 일꾼 친구','full')+'<h3>안녕! 나는 서상마을 길잡이 히카야.</h3>'+para('초록 잎 한 장에 하얀 앞치마를 두른 친구가 나야. 밀짚모자 농부와 꼬마, 두 잎이 난 아기와 공구 벨트를 찬 친구까지, 다 같이 마을 곳곳에서 너를 기다리고 있어!')+para('PC에서는 마우스를 움직여 봐. 내가 따라갈게! 화면 위의 ‘히카 따라오기’를 눌러 잠시 쉬게 할 수도 있어.')+actions(jump('recipe'),jump('farm')),
  jicama:()=>pic('fresh','히카마 생과와 단면','cover')+'<h3>땅속에서 자라는 아삭한 뿌리채소</h3>'+para('황갈색 껍질을 벗기면 수분이 많은 하얀 속살이 나옵니다. 한입 베어 물면 배처럼 아삭하고 무처럼 시원해요.')+'<h3>어떻게 먹을까요?</h3>'+para('둥글게 자란 뿌리를 깨끗이 씻고 겉껍질을 벗겨 하얀 속살을 사용하세요. 가늘게 썰면 샐러드에, 도톰하게 썰면 국이나 볶음에 잘 어울립니다.')+actions(jump('recipe'),jump('market')),
- sources:()=>para('마을의 위치와 이름은 거제시 지명 자료를, 공동농장 이야기는 지역 언론의 보도를 참고했습니다. 마을 풍경 그림은 히카마 패밀리를 활용한 상상도입니다.')+actions(ext(originUrl,'거제시 하청면 지명 유래'),ext('https://findby.co.kr/details/53205-483104811552-st-652b094a8c641f9e3889232d','회관 도로명주소'),jump('press'))+para('제품 사진과 캐릭터는 기존 거제 히카마 자료를 활용했습니다. 매거진 삽화와 요리교실의 일부 예시 이미지는 AI로 제작했습니다. 글꼴은 Pretendard와 배민 주아체, 아이콘은 Lucide를 사용합니다.'),
+ sources:()=>para('마을의 위치와 이름은 거제시 지명 자료를, 공동농장 이야기는 지역 언론의 보도를 참고했습니다. 메인 배너의 풍경과 수확, 상차림은 농장과 히카마 자료를 참고해 AI로 재구성한 장면입니다. 지형과 건물 배치는 실제와 다를 수 있습니다. 그림 배너에는 히카마 패밀리가 등장합니다.')+actions(ext(originUrl,'거제시 하청면 지명 유래'),ext('https://findby.co.kr/details/53205-483104811552-st-652b094a8c641f9e3889232d','회관 도로명주소'),jump('press'))+para('제품 사진과 캐릭터는 기존 거제 히카마 자료를 활용했습니다. 매거진 삽화와 요리교실의 일부 예시 이미지는 AI로 제작했습니다. 글꼴은 Pretendard와 배민 주아체, 아이콘은 Lucide를 사용합니다.'),
  menu:()=>'<div class="menuGrid">'+nav.map(a=>menuItem(a,true)).join('')+'<div><h3>이용 안내</h3>'+go('search','통합검색')+go('sources','자료 출처')+'</div></div>',
  search:()=>'<label for="query">마을 소식과 먹거리 찾기</label><input type="search" id="query" placeholder="예) 공동농장, 생과, 젤리스틱"><div id="hits"></div>',
 }
@@ -75,7 +75,19 @@ hero.onkeydown=e=>{if(e.key==='ArrowLeft')carousel(slide-1);if(e.key==='ArrowRig
 let start
 hero.ontouchstart=e=>start=e.touches[0].clientX
 hero.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>60)carousel(slide-Math.sign(dx))}
-document.addEventListener('visibilitychange',schedule);carousel(0)
+const scenes=[$('.scene'),$('#artwork').content.firstElementChild]
+const switchScene=$('#switchScene')
+let illustrated=false
+function switchStyle(useArt){
+ illustrated=useArt
+ const panel=scenes[Number(illustrated)]
+ if(panel!==$('.scene'))$('.scene').replaceWith(panel)
+ hero.classList.toggle('scenic',!illustrated)
+ switchScene.querySelector('span').textContent=illustrated?'풍경으로 보기':'그림으로 보기'
+ carousel(slide)
+}
+switchScene.onclick=()=>{switchStyle(!illustrated);save('illustrated',illustrated)}
+document.addEventListener('visibilitychange',schedule);switchStyle(read('illustrated',false)===true)
 $('.products').innerHTML=productsHtml()
 $('.gallery').innerHTML=photos(4);let tab='notice'
 function post(k,i){
@@ -298,7 +310,7 @@ function fly(now){
 }
 function travel(e){
  if(!follow||e.pointerType!=='mouse')return
- if(e.target.closest('#land,video,iframe,input,textarea,#quizBox,.dish,#shopping,#reader,.book,.choices')){setFollow();return}
+ if(e.target.closest('#land,.scenerySwitch,.control,video,iframe,input,textarea,#quizBox,.dish,#shopping,#reader,.book,.choices')){setFollow();return}
  tx=e.clientX+(e.clientX>innerWidth-92?-83:15);ty=e.clientY+(e.clientY>innerHeight-92?-83:11)
  if(buddy.hidden){x=tx;y=ty;buddy.hidden=false}
  buddy.dataset.aim=e.target.closest('.products,.walkPhoto,.market,.marketBody')?'basket':e.target.closest('a,button,select')?'point':'happy'

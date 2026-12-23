@@ -1,0 +1,42 @@
+.hero.scenic{background:#203e32}
+.scenerySwitch{position:absolute;right:2%;bottom:6%;display:flex;align-items:center;gap:14px}
+.scenerySwitch small{font:500 .8rem P;color:white;text-shadow:0 1px 3px #102015;background:#10251580;backdrop-filter:blur(7px);padding:5px 10px;border-radius:8px}
+.hero:not(.scenic) .scenerySwitch small{display:none}
+#switchScene{display:flex;align-items:center;gap:7px;border-radius:50px;background:#fffffff5;height:40px;padding:4px 16px 4px 6px;color:#184c3c;font:730 .92rem P;box-shadow:0 3px 16px #0c281922}
+#switchScene img{height:34px;width:34px;object-fit:contain}
+#switchScene:hover{background:#fff8d6}
+@media(min-width:731px){
+.hero.scenic[data-slide] .scene:after{background:linear-gradient(90deg,rgba(4,33,31,.73),rgba(6,33,24,.49) 26%,rgba(14,42,37,.12) 49%,transparent 68%),linear-gradient(0deg,#13231538,transparent 23%)}
+.hero.scenic h1{color:white;text-shadow:0 2px 14px #04180840}
+.hero.scenic h1 em{color:#ffe68a}
+.hero.scenic h1 em:after{display:none}
+.hero.scenic h1 .rays{stroke:#ffe68a}
+.hero.scenic .pin{background:#1334296b;border:1px solid #ffffff8c;color:#fff;backdrop-filter:blur(6px)}
+.hero.scenic .cta{background:white;color:#0b5d42}
+.hero.scenic .cta:hover{background:#fff3bd}
+.hero.scenic .control{background:#13342999;color:white;backdrop-filter:blur(7px);border:1px solid #ffffff65}
+.hero.scenic .control span,.hero.scenic .control button{color:white}
+.hero.scenic .control button:hover{color:#ffe68a}
+.hero.scenic .control .line{background:#ffffff5c}
+.hero.scenic .control .line b{background:#ffe68a}
+}
+@media(min-width:731px) and (max-width:970px){
+.hero.scenic[data-slide] .scene img{object-position:53% 50%}
+.hero.scenic[data-slide] .scene:after{background:linear-gradient(90deg,#051e1bbc,#0b231c88 31%,transparent 67%)}
+}
+@media(max-width:730px){
+.hero.scenic{--sky:#dbeefa;background:var(--sky);height:clamp(490px,130vw,680px)}
+.hero.scenic[data-slide="1"]{--sky:#fff0cf}
+.hero.scenic[data-slide="2"]{--sky:#fff4db}
+.hero.scenic[data-slide] .scene{top:auto;bottom:0;height:68%}
+.hero.scenic[data-slide] .scene img{object-position:67% center}
+.hero.scenic[data-slide] .scene:after{background:linear-gradient(180deg,var(--sky),transparent 29%,transparent 77%,#12251966)}
+.hero.scenic .front{padding-top:22px}
+.hero.scenic h1{margin:.9rem 0 1rem}
+.hero.scenic .cta{box-shadow:0 3px 12px #15362633}
+.scenerySwitch{right:0;left:0;bottom:15px;justify-content:flex-end}
+.scenerySwitch small{margin-right:auto;font-size:11px}
+#switchScene{height:34px;font-size:13px;padding-right:12px;gap:5px}
+#switchScene img{width:27px;height:27px}
+}
+@media(min-width:1580px){.scenerySwitch{right:0}}
