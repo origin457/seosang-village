@@ -4,6 +4,7 @@ const bookmarkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const items=new Map()
 function catalogue(){
  for(const [key,name] of Object.entries(pages))if(!['write','edit','remove','menu','search','shelf'].includes(key))items.set(key,[name,'메뉴','buddy'])
+ products.forEach(p=>items.set('market-'+p.key,[p.name,'특산물',p.pic]))
  editions.forEach((e,i)=>items.set('mag-'+i,[e[1].replace('\n',' '),'카드뉴스',e[2]]))
  kitchen.forEach((r,i)=>items.set('recipe-'+i,[r[0],'요리',r[1]]))
  films.forEach(([id,t,,,img])=>items.set('film-'+id,[t,'영상',img]))

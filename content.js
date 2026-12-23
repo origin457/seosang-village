@@ -1,9 +1,3 @@
-// 상품 상세 페이지가 준비되면 각 url을 실제 상품 링크로, linkLabel을 '상품 보기'로 수정합니다.
-const products=[
- {name:'히카마 생과',pic:'fresh',note:'아삭한 식감 그대로, 샐러드와 깍두기에',url:'https://kkk33.muv.kr/22',linkLabel:'생과류 보기'},
- {name:'건히카마',pic:'dried',note:'얇게 썰어 말린 히카마로 따뜻한 차 한 잔',url:'https://kkk33.muv.kr/23',linkLabel:'건조물 보기'},
- {name:'히카마 콜라겐 젤리스틱',pic:'jelly',note:'한 포씩 챙겨 나가는 히카마 간식',url:'https://kkk33.muv.kr/25',linkLabel:'젤리스틱 보기'}
-];
 const originUrl='https://www.geoje.go.kr/index.geoje?menuCd=DOM_000008905007004065';
 const press=[
  {date:'2026.11.27',title:'거제 귀농귀촌체험센터, 귀농귀촌 박람회 참여',label:'거제인터넷신문',url:'https://www.gjn.kr/news/articleView.html?idxno=82302'},
@@ -11,7 +5,7 @@ const press=[
 ];
 const notices=[
  {date:'2026.12.23',label:'안내',title:'서상마을 온라인 소식터에 오신 것을 환영합니다',text:'서상마을을 찾아주셔서 고맙습니다. 이곳에서 마을 이름의 유래와 공동농장 이야기를 읽고, 히카마 패밀리를 만나 보세요. 마우스 옆을 따라다니는 히카는 화면 위쪽에서 잠시 쉬게 할 수 있어요.',link:'village'},
- {date:'2026.12.18',label:'장터',title:'거제 하청 히카마 상품별 직영몰 이용 안내',text:'특산물 장터에서 생과, 건히카마, 젤리스틱 중 원하는 상품을 골라 보세요. 직영몰의 상품 분류가 새 창에서 열립니다. 실제 판매 중인 상품의 이름과 포장 수량은 주문 전에 확인해 주세요.',link:'market'},
+ {date:'2026.12.18',label:'장터',title:'거제 하청 히카마 상품별 직영몰 이용 안내',text:'특산물 장터에서 생과, 건히카마, 젤리스틱 중 원하는 상품을 골라 보세요. 마을 안에서 품목 소개와 직영몰 판매 목록을 볼 수 있습니다. 실제 판매 중인 상품의 이름과 포장 수량은 주문 전에 확인해 주세요.',link:'market'},
  {date:'2026.12.10',label:'소식',title:'히카마 공동농장의 수확 풍경을 사진으로 만나보세요',text:'너른 밭에 줄지어 자란 덩굴부터 흙을 털어낸 둥근 히카마까지, 사진첩에서 한 해 농사의 결실을 만나보세요.',link:'photos'},
  {date:'2026.12.03',label:'생활',title:'샐러드부터 소고깃국까지, 히카마 요리 세 가지',text:'차갑게 먹으면 아삭하고 국에 넣으면 부드러운 히카마. 집에서 쉽게 따라 할 수 있는 세 가지 요리법을 소개합니다.',link:'recipe'}
 ];

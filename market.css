@@ -1,0 +1,49 @@
+.mallKinds{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:18px 0 30px}
+.mallKinds a{display:grid;justify-items:center;gap:6px;font-size:clamp(13px,1.06vw,16px);font-weight:680;padding:8px 0 11px;border:1px solid transparent;border-radius:18px}
+.mallKinds a:is(:hover,[aria-current]){color:var(--green);background:#edf8ef;border-color:#badbc7}
+.shopArt{display:block;width:100%;aspect-ratio:1;background:url('assets/mall-icons.webp') no-repeat;background-size:400% 200%;mix-blend-mode:multiply}
+.mallKinds .shopArt{width:min(84%,76px)}
+.productIntro{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;gap:clamp(17px,2.3vw,40px);padding:22px 0;border-top:1px solid var(--rule)}
+.productIntro img{width:100%;border-radius:20px;object-fit:cover;aspect-ratio:1.16;object-position:78% center}
+.productIntro>.shopArt{width:72%;margin:auto}
+.productIntro small,.shopGate small{display:inline-block;color:#126044;font-size:.94rem;font-weight:680}
+#content .productIntro h3{margin:9px 0 12px;font-size:clamp(1.3rem,1.75vw,1.76rem);letter-spacing:-.045em;line-height:1.29}
+.productIntro p,#mallPanel p{line-height:1.7;margin:8px 0 16px;color:#465a52}
+.orderRow,.saleTitle,.shopInfo,.foodLinks,.foodLinks a,.shopGate span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.orderRow>*{flex:1;justify-content:center;text-align:center;display:flex;align-items:center;gap:6px;min-width:max-content}
+.orderRow svg,.foodLinks svg,.shopGate svg{width:18px;height:18px}
+.sampleInfo{font-size:.87rem;line-height:1.5;margin-top:10px;color:#55675e}
+.foodLinks{border-block:1px solid var(--rule);gap:12px 26px;padding:20px 0;color:var(--green);font-weight:650}
+.foodLinks a:hover{text-decoration:underline}
+.shopInfo,.saleTitle{justify-content:space-between}
+.shopInfo{padding:20px 26px;background:#f4f7f3;border-radius:18px;margin:24px 0}
+.shopInfo small{display:block;color:var(--muted);margin-top:5px;font-size:.9rem}
+.shopInfo a{font-size:1.34rem;font-weight:780;color:var(--green)}
+.shopGate{display:block;border-radius:20px;background:linear-gradient(90deg,#103832de 0%,#12362db5 33%,transparent 73%),url("assets/scape2.webp") 65% 50%/cover;color:white;padding:clamp(22px,3vw,44px);margin-top:34px}
+.shopGate small{color:white}.shopGate strong{display:block;font:400 clamp(1.6rem,2.6vw,2.5rem)/1.15 J;margin:10px 0 21px}.shopGate span{background:#ffe59b;color:#203f30;width:max-content;font-weight:740;padding:12px 20px;border-radius:28px}
+.shopGate:hover span,.hero.shopSlide .cta{background:#ffdf77;color:#203f30}
+#mallPanel{scroll-margin-top:15px;margin:28px auto 0}
+.saleTitle strong{font-size:1.16rem}
+.saleTitle a{color:var(--green)}
+#mallPanel p{font-size:.93rem}
+#frameBox iframe{display:block;width:100%;height:clamp(420px,70vh,790px);border:1px solid #dce3db;border-radius:15px;background:#f4f8f3}
+.closeSale{display:block;font-weight:650;margin:6px auto;padding:12px}
+.hero .scene img{transition:opacity .48s}
+@media(max-width:1050px){.mallKinds{gap:4px}.orderRow>*{padding:12px;font-size:.94rem}}
+@media(max-width:730px){
+.mallKinds{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 20px}.mallKinds a{padding:6px 0;gap:3px}.mallKinds .shopArt{width:80%;max-width:60px}
+.productIntro{display:block;padding:16px 0}.productIntro img{aspect-ratio:1.76;max-height:310px;margin-bottom:20px}.productIntro>.shopArt{max-width:180px;margin-bottom:17px}
+.productIntro p{font-size:1rem}.foodLinks a{font-size:.93rem}
+.shopInfo{padding:17px}.shopInfo small{font-size:.8rem}.shopGate small{font-size:.8rem}
+.shopGate span{font-size:.87rem;padding:10px 14px}.shopGate{background-position:61% center}
+.hero.shopSlide .cta{background:#125738;color:white}
+.hero.shopSlide .pin{font-size:clamp(10px,3.1vw,14px);padding-inline:7px}
+#mallPanel p{font-size:.85rem}
+}
+@media(max-width:380px){.hero.shopSlide .pin svg{display:none}.hero.shopSlide .pin{font-size:10px}.orderRow{gap:6px}.orderRow>*{font-size:.84rem;padding:11px 6px}}
+@media(prefers-reduced-motion:reduce){.hero .scene img{transition:none}}
+
+#frameBox{position:relative}
+#frameBox[aria-busy=true]:after{content:"직영몰 판매 목록을 불러오고 있어요.";position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;padding:12px;background:white;border-radius:16px;pointer-events:none;color:var(--green);font-weight:650;font-size:.95rem;text-align:center}
+@media(max-width:730px){.hero[data-slide]{height:clamp(490px,130vw,680px)}}
+@media(max-width:400px){.productIntro p{font-size:.94rem}.shopGate strong{font-size:1.38rem}}

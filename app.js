@@ -9,12 +9,18 @@ const para=t=>'<p class="bodytext">'+t+'</p>',actions=(...a)=>'<div class="actio
 const pages={archive:'마을 연표',mag:'서상마을 매거진',quiz:'히카와 퀴즈',faq:'자주 묻는 질문',shelf:'내 보관함',paths:'취향별 길잡이',island:'3D 마을 탐험',movie:'히카의 14초 초대장',village:'서상마을 소개',farm:'공동농장',directions:'오시는 길',family:'히카마 패밀리',jicama:'히카마란?',recipe:'히카마 요리교실',notice:'공지사항',press:'언론보도',photos:'서상마을 갤러리',board:'자유게시판',market:'특산물 장터',visit:'방문 안내',menu:'전체 메뉴',search:'통합검색',sources:'자료 출처',write:'게시글 작성',film:'서상마을 TV',tour:'히카와 농장 산책',card:'마을 엽서 만들기',edit:'게시글 수정',remove:'게시글 삭제'}
 const nav=[['마을 소개','village','archive','island','farm','tour','visit','directions'],['마을 매거진','mag','paths','quiz','faq','shelf'],['히카마 이야기','jicama','family','recipe'],['마을 소식','notice','press','board'],['영상·갤러리','film','movie','photos','card'],['특산물 장터','market']]
 const quick=[['village','home','마을 소개'],['island','root','3D 마을 탐험'],['film','wow','서상마을 TV'],['notice','megaphone','마을 소식'],['market','basket','특산물 장터'],['directions','map','오시는 길']]
-const slides=[['히카마가 자라는','거제 서상마을','마을 둘러보기','village'],['함께 키우는','우리 마을 히카마','공동농장 이야기','farm'],['우리 마을 한 상','히카마 장터','특산물 만나보기','market']]
+const slides=[
+ ['거제 하청에서 자란','아삭한 히카마','공동농장 이야기','farm',1],
+ ['히카와 함께하는','서상마을 여행','마을 둘러보기','village',0,true],
+ ['산지에서 식탁까지','거제 히카마','쇼핑몰로 이동하기',mallHome,2],
+ ['히카네 장터에서','뭘 만나볼까요?','특산물 만나보기','market',2,true],
+ ['들녘을 품은','거제 서상마을','오시는 길','directions',0]
+]
 const hero=$('.hero'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 all('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i))
 all('[data-go]').forEach(b=>b.onclick=()=>location.href=urlFor(b.dataset.go))
 function menuItem([label,...keys],big){
- const links=keys.map(k=>go(k,pages[k])).join('')+(keys[0]==='market'?ext('https://kkk33.muv.kr/21','직영몰',''):'')
+ const links=keys.map(k=>go(k,pages[k])).join('')+(keys[0]==='market'?ext(mallHome,'직영몰',''):'')
  return big?'<div><h3>'+label+'</h3>'+links+'</div>':'<div class="navitem">'+go(keys[0],label)+'<div class="sub">'+links+'</div></div>'
 }
 $('.mast nav').innerHTML=nav.map(a=>menuItem(a,false)).join('')
@@ -46,23 +52,32 @@ const blocks={
 function search(){
  let q=$('#query').value.trim().replace(/\s/g,'').toLowerCase()
  let entries=Object.entries(pages).filter(([k])=>!['search','write','menu','remove','edit'].includes(k)).map(([k,t])=>[k,t,'메뉴',({village:'서상마을 유계리 유계천 유래',farm:'마을공동농장 히카마 재배 공동작업장',directions:'길찾기 지도 마을회관 교통 위치',visit:'체험 예약 문의',family:'히카 캐릭터'})[k]||''])
- entries.push(...products.map(p=>[p.url,p.name,'직영몰',p.note]),...kitchen.map(([t,,g,,d,s],i)=>['recipe-'+i,t,'요리',g+d+s]),...editions.map((e,i)=>['mag-'+i,e[1].replace('\n',' '),'카드뉴스',e[0]+e[7].flat().join(' ')]),...helpItems.map(([c,t,d],i)=>['faq-'+i,t,'질문',c+d]))
+ entries.push(...products.map(p=>['market-'+p.key,p.name,'특산물',p.note+p.category]),...kitchen.map(([t,,g,,d,s],i)=>['recipe-'+i,t,'요리',g+d+s]),...editions.map((e,i)=>['mag-'+i,e[1].replace('\n',' '),'카드뉴스',e[0]+e[7].flat().join(' ')]),...helpItems.map(([c,t,d],i)=>['faq-'+i,t,'질문',c+d]))
  entries.push(...historyParts().map(([date,t,g,n,d])=>['archive',t,'마을 연표',date+d]))
  entries.push(...films.map(([id,t,d])=>['film-'+id,t,'영상',d]),...album.map(([id,t,g],i)=>['photo-'+i,t,'갤러리',g]));cats.forEach(k=>entries.push(...list(k).map((o,i)=>[itemKey(k,i),o.title,pages[k],o.text||o.label])))
  let result=q?entries.filter(([k,t,c,s])=>(t+c+s).toLowerCase().replace(/\s/g,'').includes(q)):entries.filter(a=>['village','farm','directions','recipe','market'].includes(a[0]))
  $('#hits').innerHTML='<p class="muted">'+(q?'검색 결과 '+result.length+'건':'추천 메뉴')+'</p>'+result.map(([k,t,c])=>{let label='<strong>'+esc(t)+'</strong><small>'+c+'</small>';return k.startsWith('https:')?ext(k,label,'result'):go(k,label+icon('chevron-right'),'result')}).join('')+(!result.length?info('다른 검색어로 찾아보세요. 예를 들어 ‘히카마’나 ‘오시는 길’을 입력해 보세요.'):'')
 }
-function productsHtml(){return products.map(p=>'<a target="_blank" rel="noopener" href="'+p.url+'">'+pic(p.pic)+'<div><h3>'+p.name+'</h3><p>'+p.note+'</p><span>'+p.linkLabel+icon('arrow-up-right')+'</span></div></a>').join('')}
 function landing(){
 $('.quick').innerHTML=quick.map(([k,n,t])=>go(k,pic(n)+t)).join('')
 let slide=0,timer,playing=!motion.matches
 function carousel(i){
- slide=(i+3)%3;hero.dataset.slide=slide
+ slide=(i+slides.length)%slides.length
+ const [a,b,c,k,layout,art]=slides[slide],external=k===mallHome
+ hero.dataset.slide=layout
+ hero.classList.toggle('scenic',!art)
+ hero.classList.toggle('shopSlide',external)
+ $('#switchScene span').textContent=art?'풍경으로 보기':'그림으로 보기'
+ $('.control span').textContent=number2(slides.length)
+ $('.pin').innerHTML=icon(external?'sprout':'map-pin')+(external?'한국아열대농업개발원 직영몰':'경상남도 거제시 하청면')
  all('.scene img').forEach((el,j)=>{el.classList.toggle('on',slide===j);el.setAttribute('aria-hidden',slide!==j)})
- const [a,b,c,k]=slides[slide]
  $('h1').innerHTML=a+'<br><em>'+b+'<svg class="rays" viewBox="0 0 48 50" fill="none" stroke="#ffab16" stroke-width="6" stroke-linecap="round"><path d="M6 22L13 4M21 30L38 16M28 42L44 41"/></svg></em>'
- $('#heroLink').innerHTML=c+icon('arrow-right');$('#heroLink').href=urlFor(k)
- $('.control strong').textContent='0'+(slide+1);$('.line b').style.width=(slide+1)*100/3+'%';schedule()
+ const link=$('#heroLink')
+ link.innerHTML=c+icon(external?'arrow-up-right':'arrow-right')
+ link.href=external?k:urlFor(k)
+ if(external){link.target='_blank';link.rel='noopener';link.title='직영몰 새 창 열기'}
+ else for(const attr of ['target','rel','title'])link.removeAttribute(attr)
+ $('.control strong').textContent='0'+(slide+1);$('.line b').style.width=(slide+1)*100/slides.length+'%';schedule()
 }
 function schedule(){
  clearTimeout(timer)
@@ -75,19 +90,13 @@ hero.onkeydown=e=>{if(e.key==='ArrowLeft')carousel(slide-1);if(e.key==='ArrowRig
 let start
 hero.ontouchstart=e=>start=e.touches[0].clientX
 hero.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>60)carousel(slide-Math.sign(dx))}
-const scenes=[$('.scene'),$('#artwork').content.firstElementChild]
-const switchScene=$('#switchScene')
-let illustrated=false
-function switchStyle(useArt){
- illustrated=useArt
- const panel=scenes[Number(illustrated)]
- if(panel!==$('.scene'))$('.scene').replaceWith(panel)
- hero.classList.toggle('scenic',!illustrated)
- switchScene.querySelector('span').textContent=illustrated?'풍경으로 보기':'그림으로 보기'
- carousel(slide)
+$('#switchScene').onclick=()=>{
+ const isArt=!!slides[slide][5]
+ for(let j=1;j<=slides.length;j++){
+  if(!!slides[(slide+j)%slides.length][5]!==isArt){carousel(slide+j);break}
+ }
 }
-switchScene.onclick=()=>{switchStyle(!illustrated);save('illustrated',illustrated)}
-document.addEventListener('visibilitychange',schedule);switchStyle(read('illustrated',false)===true)
+document.addEventListener('visibilitychange',schedule);carousel(0)
 $('.products').innerHTML=productsHtml()
 $('.gallery').innerHTML=photos(4);let tab='notice'
 function post(k,i){
@@ -244,7 +253,7 @@ function renderPage(){
  const [k,...tail]=current.split('-'),id=tail.join('-'),i=Number(id)
  const group=k==='photo'?'photos':['edit','remove','write'].includes(k)?'board':k
  const side=nav.find(a=>a.slice(1).includes(group))||['이용 안내','menu','search','sources']
- const title=Object.hasOwn(pages,k)?pages[k]:k==='photo'?'서상마을 갤러리':'페이지 안내'
+ const title=k==='market'&&productByKey(id)?productByKey(id).name:Object.hasOwn(pages,k)?pages[k]:k==='photo'?'서상마을 갤러리':'페이지 안내'
  let body
  if(k==='archive')body=archivePage()
  else if(k==='mag')body=!id?magPage():editions[i]?issueBody(i):missing()
@@ -260,7 +269,7 @@ function renderPage(){
  else if(k==='photo'&&album[i])body=viewer(i)
  else if(k==='card')body=cardPage()
 
- else if(k==='market')body='<div class="marketBody"><div class="products">'+productsHtml()+'</div>'+actions(ext('https://kkk33.muv.kr/21','직영몰 전체보기'))+para('상품을 누르면 한국아열대농업개발원 직영몰의 해당 분류로 연결됩니다. 현재 등록된 상품이 없을 수 있으니 가격과 재고는 직영몰에서 확인해 주세요.')+'</div>'
+ else if(k==='market')body=marketPage(id)
  else if(k==='tour')body='<div id="walk"></div>'+actions(jump('farm'),jump('press'),jump('film'))
  else if(Object.hasOwn(blocks,k))body=blocks[k]()
  else body=missing()
@@ -282,7 +291,7 @@ function renderPage(){
  const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src=src;document.head.append(s)})
  loadScript('assets/three.min.js').catch(()=>{}).then(()=>loadScript('island.js'))
  }
- wirePost(k,id);wireTour();wireFilm();wireCard()
+ wirePost(k,id);wireTour();wireFilm();wireCard();if(k==='market')wireMarket()
 }
 catalogue()
 if(hero&&!current)landing()
@@ -310,7 +319,7 @@ function fly(now){
 }
 function travel(e){
  if(!follow||e.pointerType!=='mouse')return
- if(e.target.closest('#land,.scenerySwitch,.control,video,iframe,input,textarea,#quizBox,.dish,#shopping,#reader,.book,.choices')){setFollow();return}
+ if(e.target.closest('#land,.scenerySwitch,.control,.marketBody,.mallKinds,video,iframe,input,textarea,#quizBox,.dish,#shopping,#reader,.book,.choices')){setFollow();return}
  tx=e.clientX+(e.clientX>innerWidth-92?-83:15);ty=e.clientY+(e.clientY>innerHeight-92?-83:11)
  if(buddy.hidden){x=tx;y=ty;buddy.hidden=false}
  buddy.dataset.aim=e.target.closest('.products,.walkPhoto,.market,.marketBody')?'basket':e.target.closest('a,button,select')?'point':'happy'
