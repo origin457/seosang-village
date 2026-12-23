@@ -137,3 +137,30 @@ aside h2,aside svg{display:none}aside a{font-size:.96rem;border:0;background:#f5
 }
 @media(prefers-reduced-motion:reduce){#buddy div,.guide{animation:none!important}}
 
+
+.adventure{margin:0 auto 54px;background:#fff6de;display:grid;grid-template-columns:1fr 48%;align-items:center;gap:28px;padding:30px 3.5%;border-radius:26px}
+.adventure span,#spot span{font-weight:750;color:#95601e}
+.adventure h2{font:400 clamp(1.7rem,3vw,2.5rem) J,P;margin:9px 0}
+.adventure p{color:#47594e;line-height:1.65}
+.adventure .external{background:#fff}
+.localfilm{display:block;border-radius:15px;width:100%;aspect-ratio:16/9;background:#123e36;object-fit:cover}
+#land{width:100%;aspect-ratio:1.56;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at center,#f9fff5,#c1edfa 90%)}
+#land canvas,#land .fallback{width:100%;height:100%;object-fit:cover;touch-action:pan-y;cursor:grab}
+#land canvas:active{cursor:grabbing}
+.turn,.noGL{display:flex;align-items:center;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:white;border-radius:44px;box-shadow:0 3px 14px #13403625;white-space:nowrap}
+.turn button{height:40px;padding:0 14px;font-weight:760}
+.turn button:not(:nth-child(2)){font-size:25px;color:var(--green)}
+.noGL{font-size:.89rem;padding:8px 12px}
+#pins button{position:absolute;border-radius:50%;width:42px;height:42px;background:#154737;color:white;border:3px solid white;font-weight:840;font-size:1.2rem;transform:translate(-50%,-90%);box-shadow:0 5px 8px #10353055}
+#pins button:hover,#pins button.current{background:#ffd345;color:#402a0e}
+#places{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}
+#places button{padding:12px 6px;background:#e9f7ed;font-weight:730;color:#125c3d;border-radius:11px}
+#places button[aria-pressed=true]{background:var(--green);color:white}
+#progress{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:20px 24px;background:#fffae8;border-radius:16px;margin:20px 0}
+#progress div{margin-right:auto}#progress strong{color:#85560d;font-size:1.15rem}#progress p{font-size:.96rem}
+#clearStamps{color:#6b5a40;text-decoration:underline;font-size:.91rem}
+#spot:not(:empty){display:grid;grid-template-columns:37% 1fr;gap:22px;align-items:center;padding:28px 0 8px}
+#content #spot h3{margin:4px 0}.spotPic img{width:100%;height:225px;border-radius:17px;object-fit:cover;object-position:65% center}
+@media(max-width:940px){.adventure{grid-template-columns:1fr;padding:25px;gap:20px}.adventure br{display:none}}
+@media(max-width:650px){#land{aspect-ratio:.88}#places{grid-template-columns:1fr 1fr}#spot:not(:empty){grid-template-columns:1fr;gap:15px}.spotPic img{height:160px}#pins button{width:35px;height:35px;font-size:1rem}.adventure{padding:19px}.adventure .action,.adventure .external{padding:9px 11px;font-size:.92rem}#progress{padding:16px}#progress p{font-size:.9rem}}
+

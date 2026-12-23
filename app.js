@@ -6,9 +6,9 @@ const boardKeys=["notice","press","board","write","edit","remove"];const urlFor=
 const go=(k,t,c="")=>`<a class="${c}" href="${urlFor(k)}">${t}</a>`
 const ext=(url,t,c='external')=>'<a href="'+url+'" target="_blank" rel="noopener" class="'+c+'">'+t+' '+icon('arrow-up-right')+'</a>'
 const para=t=>'<p class="bodytext">'+t+'</p>',actions=(...a)=>'<div class="actions">'+a.join('')+'</div>',info=t=>'<p class="callout">'+t+'</p>'
-const pages={village:'서상마을 소개',farm:'공동농장',directions:'오시는 길',family:'히카마 패밀리',jicama:'히카마란?',recipe:'히카마 요리교실',notice:'공지사항',press:'언론보도',photos:'서상마을 갤러리',board:'자유게시판',market:'특산물 장터',visit:'방문 안내',menu:'전체 메뉴',search:'통합검색',sources:'자료 출처',write:'게시글 작성',film:'서상마을 TV',tour:'히카와 농장 산책',card:'마을 엽서 만들기',edit:'게시글 수정',remove:'게시글 삭제'}
-const nav=[['마을 소개','village','farm','tour','visit','directions'],['히카마 이야기','jicama','family','recipe'],['마을 소식','notice','press','board'],['영상·갤러리','film','photos','card'],['특산물 장터','market']]
-const quick=[['village','home','마을 소개'],['tour','root','농장 산책'],['film','wow','서상마을 TV'],['notice','megaphone','마을 소식'],['market','basket','특산물 장터'],['directions','map','오시는 길']]
+const pages={island:'3D 마을 탐험',movie:'히카의 14초 초대장',village:'서상마을 소개',farm:'공동농장',directions:'오시는 길',family:'히카마 패밀리',jicama:'히카마란?',recipe:'히카마 요리교실',notice:'공지사항',press:'언론보도',photos:'서상마을 갤러리',board:'자유게시판',market:'특산물 장터',visit:'방문 안내',menu:'전체 메뉴',search:'통합검색',sources:'자료 출처',write:'게시글 작성',film:'서상마을 TV',tour:'히카와 농장 산책',card:'마을 엽서 만들기',edit:'게시글 수정',remove:'게시글 삭제'}
+const nav=[['마을 소개','village','island','farm','tour','visit','directions'],['히카마 이야기','jicama','family','recipe'],['마을 소식','notice','press','board'],['영상·갤러리','film','movie','photos','card'],['특산물 장터','market']]
+const quick=[['village','home','마을 소개'],['island','root','3D 마을 탐험'],['film','wow','서상마을 TV'],['notice','megaphone','마을 소식'],['market','basket','특산물 장터'],['directions','map','오시는 길']]
 const slides=[['히카마가 자라는','거제 서상마을','마을 둘러보기','village'],['함께 키우는','우리 마을 히카마','공동농장 이야기','farm'],['우리 마을 한 상','히카마 장터','특산물 만나보기','market']]
 const hero=$('.hero'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 all('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i))
@@ -30,6 +30,9 @@ const cats=['notice','press','board'];let user=read('posts',[]);const list=k=>k=
 const jump=k=>go(k,pages[k]+icon('chevron-right'),'external')
 const mapUrl='https://map.naver.com/p/search/'+encodeURIComponent('경남 거제시 하청면 유계5길 9')
 const blocks={
+ island:()=>`<div id="model"><div id="land"><div id="pins"></div><div class="turn"><button data-turn="-1" aria-label="왼쪽 회전">↶</button><button data-turn="0">처음 각도</button><button data-turn="1" aria-label="오른쪽 회전">↷</button></div></div><div id="places"></div><div id="spot" aria-live="polite"></div><div id="progress"></div></div>`+para('화면을 좌우로 끌어 마을을 돌리고 번호를 눌러 보세요. 농사 과정을 쉽게 이해하도록 만든 모형으로 실제 장소의 위치와는 다릅니다.')+actions(jump('directions'),jump('film')),
+ movie:()=>'<video class="localfilm" controls playsinline preload="metadata" poster="assets/cover.webp" src="assets/hello.mp4"></video><h3>거제 서상마을로 놀러 와!</h3>'+para('히카가 소개하는 서상마을의 첫 수확과 식탁입니다. 2026년, 20여 농가가 약 1,200평의 공동농장에서 함께 키운 히카마를 만나 보세요.')+actions(jump('island'),jump('film'),jump('card')),
+ 
  village:()=>pic('hero0','히카와 마을 풍경','cover')+'<h3>유계천 위쪽, 서편 마을</h3>'+para('거제시 하청면 유계리, 유계천 상류 서쪽에 자리한 마을입니다. 서편의 윗마을이라는 뜻에서 서상(西上)이라는 이름이 생겼습니다.')+para('이곳에서는 이웃들이 함께 밭을 일구고 히카마를 기릅니다. 예전 마을회관은 수확한 농산물을 함께 손질하는 작업장으로 다시 문을 열었습니다.')+actions(jump('farm'),jump('film'),jump('directions'),ext(originUrl,'거제시 지명 유래')),
  farm:()=>pic('harvest','밭에서 거둔 히카마','cover')+'<h3>이웃이 함께 짓는 농사</h3>'+para('서상마을 주민들은 약 1,200평의 밭을 공동농장으로 가꿨습니다. 2026년 첫 수확에는 20여 농가가 참여했습니다. 수확한 히카마는 생과로 맛보기도 하고, 얇게 말리거나 차로 우려 마시기도 합니다.')+actions(jump('tour'),jump('photos'),jump('press'),ext('https://youtu.be/-tqqCzvK3e8','히카마 영상')),
  directions:()=>pic('hero0','서상마을을 그린 일러스트','cover')+'<h3>서상마을회관 · 경상남도 거제시 하청면 유계5길 9</h3>'+para('네이버 지도에서 ‘거제시 하청면 유계5길 9’을 검색합니다. 같은 이름의 마을이 있으니 거제시 하청면인지 확인해 주세요.')+info('마을회관은 위치 검색을 위한 기준점입니다. 공동농장의 방문 장소와 집결지는 별도 안내를 확인하세요.')+actions(ext(mapUrl,'네이버 지도에서 찾기'),jump('visit')),
@@ -85,7 +88,7 @@ function drawNews(){
 }
 $('.tabs').onclick=e=>{let b=e.target.closest('button');if(b){tab=b.dataset.cat;drawNews();$('.tabs [aria-pressed=true]').focus({preventScroll:true})}}
 $('#more').onclick=()=>location.href=urlFor(tab);drawNews()
-$('#featured').innerHTML=feature();wireFilm();wireTour()
+$('#featured').innerHTML=feature();$('#featured').insertAdjacentHTML('afterend','<section class="wrap adventure"><div><span>히카의 초대장　·　14초</span><h2>마을 한 바퀴, 같이 갈까?</h2><p>3D 마을에서 수확부터 장터까지 도장 네 개를 모으고<br>나만의 서상마을 기념 엽서를 만들어 보세요.</p>'+actions(go('island','3D 마을 탐험 '+icon('arrow-right'),'action'),go('card','엽서 만들기','external'))+'</div><video class="localfilm" preload="none" aria-label="히카의 14초 초대장" controls playsinline poster="assets/cover.webp" src="assets/hello.mp4"></video></section>');wireFilm();wireTour()
 }
 
 const params=new URLSearchParams(location.search)
@@ -136,7 +139,7 @@ function viewer(i){
 }
 function filmPage(id){
  const f=films.find(f=>f[0]===id)||films[0]
- return clip(f)+actions(ext(channel,'한국아열대농업개발원 채널'),jump('farm'))+'<h3>다른 영상</h3><div class="filmstrip">'+films.filter(x=>x!==f).map(x=>clip(x,true)).join('')+'</div>'
+ return clip(f)+actions(jump("movie"),ext(channel,'한국아열대농업개발원 채널'),jump('farm'))+'<h3>다른 영상</h3><div class="filmstrip">'+films.filter(x=>x!==f).map(x=>clip(x,true)).join('')+'</div>'
 }
 function cardPage(){
  return `<div class="station"><canvas id="postcard" width="1440" height="1080" aria-label="서상마을 기념 엽서 미리보기"></canvas><div><h3>어떤 풍경을 보낼까요?</h3><div class="chips">${['마을길','수확하는 날','장터'].map((s,i)=>`<button data-scene="${i}">${s}</button>`).join('')}</div>
@@ -259,6 +262,10 @@ function renderPage(){
  
  $('#copylink').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);notify(onFile?'이 PC의 파일 주소를 복사했습니다.':'페이지 주소를 복사했습니다.')}catch{notify('주소창에서 복사해 주세요.')}}
  if($('#query')){$('#query').oninput=search;search();$('#query').focus({preventScroll:true})}
+ if(k==='island'){
+ const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src=src;document.head.append(s)})
+ loadScript('assets/three.min.js').catch(()=>{}).then(()=>loadScript('island.js'))
+ }
  wirePost(k,id);wireTour();wireFilm();wireCard()
 }
 if(hero&&!current)landing()
@@ -286,6 +293,7 @@ function fly(now){
 }
 function travel(e){
  if(!follow||e.pointerType!=='mouse')return
+ if(e.target.closest('#land,video,iframe,input,textarea')){setFollow();return}
  tx=e.clientX+(e.clientX>innerWidth-92?-83:15);ty=e.clientY+(e.clientY>innerHeight-92?-83:11)
  if(buddy.hidden){x=tx;y=ty;buddy.hidden=false}
  buddy.dataset.aim=e.target.closest('.products,.walkPhoto,.market,.marketBody')?'basket':e.target.closest('a,button,select')?'point':'happy'

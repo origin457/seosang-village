@@ -23,3 +23,7 @@
 
 [거제시 지명 자료](https://www.geoje.go.kr/index.geoje?menuCd=DOM_000008905007004065)와 [지역 언론 보도](https://parkjuhybe.github.io/seosang-village/board.html?page=press), [한국아열대농업개발원](https://www.youtube.com/@ksadi3696/videos) 자료를 참고했습니다. 마을 일러스트는 히카마 패밀리를 활용한 상상도입니다.
 
+
+## 체험 메뉴
+
+[3D 마을 탐험](https://parkjuhybe.github.io/seosang-village/index.html?page=island)에서 모형을 돌려 농장, 하우스, 공동작업장, 장터의 도장 4개를 모을 수 있습니다. Three.js를 사용하며 실제 위치를 표시하는 지도와 구분합니다. WebGL이 지원되지 않는 환경에서는 목록으로 탐색합니다. [14초 초대장](https://parkjuhybe.github.io/seosang-village/index.html?page=movie)은 웹 재생용으로 압축한 H.264 영상입니다.
