@@ -27,3 +27,13 @@
 ## 체험 메뉴
 
 [3D 마을 탐험](https://origin457.github.io/seosang-village/index.html?page=island)에서 모형을 돌려 농장, 하우스, 공동작업장, 장터의 도장 4개를 모을 수 있습니다. Three.js를 사용하며 실제 위치를 표시하는 지도와 구분합니다. WebGL이 지원되지 않는 환경에서는 목록으로 탐색합니다. [14초 초대장](https://origin457.github.io/seosang-village/index.html?page=movie)은 웹 재생용으로 압축한 H.264 영상입니다.
+
+## 매거진과 요리교실
+
+- [카드뉴스](index.html?page=mag) 8편의 글과 사진은 edition.js에서 편집합니다. 새 호는 editions 맨 끝에 추가하고 표지와 본문 네 장, 참고 자료, 연결할 페이지를 지정합니다. 배열의 순서가 기존 공유 주소와 연결됩니다.
+- 개별 장은 주소 끝의 slide=1~5로 엽니다. explore.js의 cardPlan에서 웹 화면과 1080×1350 PNG 내보내기에 쓰는 위치, 글자 크기와 사진 영역을 함께 조정합니다. 문구를 바꾼 뒤 글자가 겹치지 않는지 확인하세요.
+- [마을 연표](index.html?page=archive)는 거제시 지명 자료와 content.js의 농장 일지를 사용합니다. 장터·수확 기사를 추가하면 일지의 기사 번호도 확인해 주세요.
+- [요리교실](index.html?page=recipe)은 edition.js의 kitchen에 2인분 기준으로 재료를 기록합니다. 재료명, 수량, 단위 사이에 공백을 하나씩 넣고 재료별로 세로줄을 넣습니다. 재료명에는 공백을 쓰지 않습니다. 이름과 단위가 같아야 장보기 목록에서 합쳐집니다.
+- 질문과 퀴즈는 edition.js의 helpItems와 quizzes, 코스는 explore.js의 routes에서 관리합니다. 퀴즈 정답은 0부터 시작하는 보기 번호입니다.
+- 내 보관함, 준비한 재료, 최근 열어 본 페이지, 코스 진행 상황과 퀴즈 최고 기록은 방문자의 현재 브라우저에만 보관됩니다. 내 보관함에서 최근 기록을 지우면 코스의 방문 표시도 초기화됩니다.
+- assets/magazine0~5.webp는 히카마 패밀리를 바탕으로 생성한 삽화입니다. assets/dishes0~5.webp는 조리 예시용 AI 이미지입니다.
